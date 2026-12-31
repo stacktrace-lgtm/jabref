@@ -34,10 +34,10 @@
             <center>
                 <TableView fx:id="table">
                     <columns>
-                        <TableColumn fx:id="columnType" text="%type"/>
-                        <TableColumn fx:id="columnKey" text="%key"/>
-                        <TableColumn fx:id="columnValue" text="%value"/>
-                        <TableColumn fx:id="columnDefaultValue" text="%default"/>
+                        <TableColumn fx:id="columnType" prefWidth="120.0" text="%type"/>
+                        <TableColumn fx:id="columnKey" prefWidth="300.0" text="%key"/>
+                        <TableColumn fx:id="columnValue" prefWidth="400.0" text="%value"/>
+                        <TableColumn fx:id="columnDefaultValue" prefWidth="500.0" text="%default"/>
                     </columns>
                     <padding>
                         <Insets bottom="16.0"/>

@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import org.jabref.gui.icon.JabRefIconView?>
-<DialogPane prefHeight="300.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/10.0.2-internal"
+<DialogPane xmlns="http://javafx.com/javafx/10.0.2-internal"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.jabref.gui.groups.GroupDialogView">
     <content>
         <fx:define>
@@ -49,13 +49,10 @@
                     </HBox>
                 </VBox>
                 <VBox HBox.hgrow="SOMETIMES">
-                    <Label text="%Hierarchical context"/>
-                    <ComboBox fx:id="hierarchicalContextCombo" minWidth="130.0" maxWidth="130.0" prefWidth="130.0"/>
+                    <Label minWidth="-Infinity" text="%Hierarchical context"/>
+                    <ComboBox fx:id="hierarchicalContextCombo" minWidth="-Infinity"/>
                 </VBox>
-                <VBox HBox.hgrow="SOMETIMES"
-                      layoutX="10.0" layoutY="10.0"
-                      minWidth="130.0" maxWidth="130.0"
-                      prefWidth="130.0" spacing="10.0">
+                <VBox HBox.hgrow="SOMETIMES" spacing="10.0">
                     <CheckBox fx:id="colorUseCheckbox" text="%Color"/>
                     <VBox disable="${!colorUseCheckbox.selected}">
                         <ColorPicker fx:id="colorField" minHeight="25.0"/>

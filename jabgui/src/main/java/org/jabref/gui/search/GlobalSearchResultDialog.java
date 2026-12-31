@@ -3,6 +3,7 @@ package org.jabref.gui.search;
 import java.io.IOException;
 import java.util.List;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.SplitPane;
@@ -113,18 +114,28 @@ public class GlobalSearchResultDialog extends BaseDialog<Void> {
                                  : IconTheme.JabRefIcons.KEEP_ON_TOP_OFF.getGraphicNode());
         });
 
+        double windowScale = getWindowScale();
         stage.setOnShown(_ -> {
-            stage.setHeight(preferences.getSearchPreferences().getSearchWindowHeight());
-            stage.setWidth(preferences.getSearchPreferences().getSearchWindowWidth());
+            Platform.runLater(() -> {
+                stage.setHeight(preferences.getSearchPreferences().getSearchWindowHeight() * windowScale);
+                stage.setWidth(preferences.getSearchPreferences().getSearchWindowWidth() * windowScale);
+            });
             container.setDividerPositions(preferences.getSearchPreferences().getSearchWindowDividerPosition());
             searchBar.requestFocus();
         });
 
         stage.setOnHidden(_ -> {
-            preferences.getSearchPreferences().setSearchWindowHeight(getHeight());
-            preferences.getSearchPreferences().setSearchWindowWidth(getWidth());
+            preferences.getSearchPreferences().setSearchWindowHeight(getHeight() / windowScale);
+            preferences.getSearchPreferences().setSearchWindowWidth(getWidth() / windowScale);
             preferences.getSearchPreferences().setSearchWindowDividerPosition(container.getDividers().getFirst().getPosition());
         });
+    }
+
+    private double getWindowScale() {
+        if (!preferences.getWorkspacePreferences().shouldOverrideDefaultFontSize()) {
+            return 1.0;
+        }
+        return preferences.getWorkspacePreferences().getMainFontSize() / 9.0;
     }
 
     private void setupCopyActionBindingHandler(SearchResultsTable resultsTable) {

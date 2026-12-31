@@ -32,6 +32,7 @@ Note that this project **does not** adhere to [Semantic Versioning](https://semv
 ### Fixed
 
 - We fixed an issue where JabRef accessed the AI API key in the system keyring on startup even when AI features were not used. [#18296](https://github.com/JabRef/jabref/pull/18296)
+- We improved large-font layouts in group, cleanup, file type, library properties, LaTeX, shared database, search results, API key, and entry table dialogs. [#17648](https://github.com/JabRef/jabref/issues/17648)
 - We fixed the display of the license and privacy policy in macOS installers. [#18250](https://github.com/JabRef/jabref/pull/18250)
 - We fixed Ed25519 SSH authentication; pure and hybrid ML-DSA SSH keys remain unsupported. [#18134](https://github.com/JabRef/jabref/issues/18134). [apache/mina-sshd#928](https://github.com/apache/mina-sshd/issues/928)
 - We fixed an issue where clicking the current star rating of an entry did not clear its rank. [#9031](https://github.com/JabRef/jabref/issues/9031)

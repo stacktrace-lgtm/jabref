@@ -108,13 +108,19 @@ public class JabRefDialogService implements DialogService {
         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         alert.setResizable(true);
 
-        TextArea area = new TextArea(content);
-        area.setEditable(editable);
-        area.setWrapText(true);
+        TextArea area = createMessageArea(content, editable);
 
         alert.getDialogPane().setContent(area);
         alert.initOwner(mainWindow);
         return alert;
+    }
+
+    static TextArea createMessageArea(String content, boolean editable) {
+        TextArea area = new TextArea(content);
+        area.setEditable(editable);
+        area.setWrapText(true);
+        area.getStyleClass().add("dialog-message-area");
+        return area;
     }
 
     private FXDialog createDialogWithOptOut(String title, String content,

@@ -46,7 +46,10 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Answers;
 
 import static org.jabref.gui.testutils.JavaFxExtension.invokeAndWait;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -132,6 +135,63 @@ class GlobalSearchResultDialogTest {
         invokeAndWait(() -> {
             GlobalSearchResultDialog dialog = new GlobalSearchResultDialog(libraryTabContainer);
             assertNotNull(dialog);
+        });
+    }
+
+    @Test
+    void searchWindowScalesWithLargeFontPreference() {
+        when(preferences.getWorkspacePreferences().shouldOverrideDefaultFontSize()).thenReturn(true);
+        when(preferences.getWorkspacePreferences().getMainFontSize()).thenReturn(16);
+
+        GlobalSearchResultDialog[] dialog = new GlobalSearchResultDialog[1];
+        invokeAndWait(() -> {
+            dialog[0] = new GlobalSearchResultDialog(libraryTabContainer);
+            dialog[0].show();
+        });
+        invokeAndWait(() -> {
+            double width = dialog[0].getDialogPane().getScene().getWindow().getWidth();
+            assertTrue(width + 1.0 >= 600.0 * 16 / 9.0, "Search window width was " + width);
+            dialog[0].close();
+        });
+    }
+
+    @Test
+    void populatedResultsTableDoesNotEllipsizeItsHeadersAtLargeFontSize() {
+        BibDatabaseContext context = new BibDatabaseContext();
+        registerSearchContext(context);
+        context.getDatabase().insertEntry(new BibEntry()
+                .withField(StandardField.AUTHOR, "A Researcher")
+                .withField(StandardField.TITLE, "A long but useful title for a search result row"));
+        stateManager.getOpenDatabases().add(context);
+
+        when(preferences.getWorkspacePreferences().shouldOverrideDefaultFontSize()).thenReturn(true);
+        when(preferences.getWorkspacePreferences().getMainFontSize()).thenReturn(16);
+
+        GlobalSearchResultDialog[] dialog = new GlobalSearchResultDialog[1];
+        invokeAndWait(() -> {
+            dialog[0] = new GlobalSearchResultDialog(libraryTabContainer);
+            dialog[0].getDialogPane().setStyle("-fx-font-size: 16pt;");
+            dialog[0].show();
+        });
+        invokeAndWait(() -> {
+            SearchResultsTable table = (SearchResultsTable) ((javafx.scene.control.SplitPane)
+                    dialog[0].getDialogPane().lookup("#container")).getItems().getFirst();
+            table.applyCss();
+            table.layout();
+            assertEquals(1, table.getItems().size());
+            assertFalse(table.getColumns().isEmpty());
+            table.lookupAll(".column-header .label").stream()
+                 .filter(javafx.scene.control.Labeled.class::isInstance)
+                 .map(javafx.scene.control.Labeled.class::cast)
+                 .forEach(label -> assertFalse(label.getText().endsWith("..."),
+                         "Truncated search header: " + label.getText()));
+            table.lookupAll(".table-cell .text").stream()
+                 .filter(javafx.scene.text.Text.class::isInstance)
+                 .map(javafx.scene.text.Text.class::cast)
+                 .filter(textNode -> textNode.isVisible())
+                 .forEach(textNode -> assertFalse(textNode.getText().endsWith("...") || textNode.getText().endsWith("…"),
+                         "Truncated search cell: " + textNode.getText()));
+            dialog[0].close();
         });
     }
 

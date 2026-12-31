@@ -149,6 +149,13 @@
 
 /* Default border */
 .bordered { -fx-border-width: 1; -fx-border-color: -color-border-light; }
+
+/* Text areas in shared dialogs need a complete outline at every supported font size. */
+.dialog-message-area {
+    -fx-border-color: -color-border-light;
+    -fx-border-radius: 2;
+    -fx-border-width: 1;
+}
 /* Default corner-radius */
 .corner-radius { -fx-background-radius: 0.25em; }
 

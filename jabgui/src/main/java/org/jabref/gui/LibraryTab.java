@@ -1060,8 +1060,8 @@ public class LibraryTab extends Tab implements CommandSelectionTab {
         FXDialog dialog = new FXDialog(Alert.AlertType.CONFIRMATION, Localization.lang("Save before closing"), true);
         dialog.setHeaderText(null);
         dialog.setResizable(true);
-        TextArea content = new TextArea(Localization.lang("Library '%0' has been modified.", filename));
-        content.setWrapText(true);
+        TextArea content = JabRefDialogService.createMessageArea(
+                Localization.lang("Library '%0' has been modified.", filename), false);
         dialog.getDialogPane().setContent(content);
         dialog.getButtonTypes().setAll(showDiff, saveChanges, discardChanges, returnToLibrary);
         // Consuming the action keeps the dialog open: the diff is informational, the user still has to decide

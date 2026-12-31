@@ -5,7 +5,9 @@ import java.util.function.Consumer;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import org.jabref.gui.preferences.websearch.WebSearchTabViewModel.FetcherViewModel;
@@ -49,6 +51,25 @@ class ApiKeyDialogTest extends JavaFxTest {
     }
 
     // [utest->req~ux.preferences.api-key-test-result~1]
+    @Test
+    void connectionButtonTextFitsAtLargeFontSize() {
+        interact(() -> {
+            dialog.getDialogPane().setStyle("-fx-font-size: 16pt;");
+            dialog.show();
+        });
+        awaitEvents();
+
+        interact(() -> {
+            dialog.getDialogPane().applyCss();
+            dialog.getDialogPane().layout();
+            Text renderedText = (Text) testButton().lookup(".text");
+            assertEquals(testButton().getText(), renderedText.getText());
+            Label apiKeyLabel = (Label) dialog.getDialogPane().lookup(".label");
+            assertEquals(apiKeyLabel.getText(), ((Text) apiKeyLabel.lookup(".text")).getText());
+            dialog.close();
+        });
+    }
+
     @Test
     void successfulResultDoesNotValidateAnEditedKey() {
         interact(() -> {

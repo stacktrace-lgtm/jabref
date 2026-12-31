@@ -25,7 +25,8 @@ public class EntryTableConfigurationDialog extends FXDialog {
 
         this.preferences = preferences;
 
-        this.setHeaderText(Localization.lang("Configure which columns are displayed in the entry table"));
+        // The FXML content label wraps this explanation. Alert headers do not wrap at larger font sizes.
+        this.setHeaderText(null);
 
         ViewLoader.view(this)
                   .load()

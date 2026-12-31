@@ -22,7 +22,7 @@
                     <ColumnConstraints hgrow="NEVER"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
                     <!-- Matches the button column of the grids below, so "Remove" and "Browse" line up -->
-                    <ColumnConstraints hgrow="NEVER" prefWidth="80.0"/>
+                    <ColumnConstraints hgrow="NEVER" minWidth="-Infinity"/>
                 </columnConstraints>
                 <Label text="%Saved connections"/>
                 <ComboBox fx:id="savedConnections" maxWidth="Infinity" GridPane.columnIndex="1"/>
@@ -33,7 +33,7 @@
                 <columnConstraints>
                     <ColumnConstraints hgrow="NEVER" minWidth="-Infinity"/>
                     <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="260.0"/>
-                    <ColumnConstraints hgrow="NEVER" minWidth="10.0" prefWidth="80.0"/>
+                    <ColumnConstraints hgrow="NEVER" minWidth="-Infinity"/>
                 </columnConstraints>
                 <Label text="%Connection URL"/>
                 <TextField fx:id="connectionUrl" promptText="postgres://user:password@host:5432/database"
@@ -59,7 +59,7 @@
                     <columnConstraints>
                         <ColumnConstraints hgrow="NEVER" minWidth="-Infinity"/>
                         <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="260.0"/>
-                        <ColumnConstraints hgrow="NEVER" minWidth="10.0" prefWidth="80.0"/>
+                        <ColumnConstraints hgrow="NEVER" minWidth="-Infinity"/>
                     </columnConstraints>
                     <CheckBox fx:id="useSSL" mnemonicParsing="false" text="%Use SSL" GridPane.columnSpan="3"/>
                     <CheckBox fx:id="expertMode" mnemonicParsing="false" text="%Use expert mode" GridPane.columnSpan="3"
@@ -71,7 +71,7 @@
             <GridPane hgap="8.0" vgap="8.0">
                 <columnConstraints>
                     <ColumnConstraints hgrow="ALWAYS" minWidth="10.0"/>
-                    <ColumnConstraints hgrow="NEVER" minWidth="10.0" prefWidth="80.0"/>
+                    <ColumnConstraints hgrow="NEVER" minWidth="-Infinity"/>
                 </columnConstraints>
                 <CheckBox fx:id="autosave" mnemonicParsing="false" text="%Automatically save the library to"
                           GridPane.columnSpan="2"/>
